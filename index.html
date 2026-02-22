@@ -619,49 +619,33 @@ img { max-width: 100%; display: block; }
 }
 
 /* ========================================
-   Line Art Illustrations
+   Continuous Line Art - scroll-synced
    ======================================== */
-.line-art {
+.line-thread {
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
-  max-width: 480px;
-  height: auto;
-  min-height: 80px;
-  margin: 3rem auto 0;
-  display: block;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
   overflow: visible;
 }
 
-.line-art path {
+.line-thread path {
   fill: none;
   stroke: var(--text-tertiary);
-  stroke-width: 1.5;
+  stroke-width: 1.2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.5;
-  transition: stroke-dashoffset 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.line-art.drawn path {
-  stroke-dashoffset: 0 !important;
-}
-
-.line-art-wide {
-  max-width: 560px;
-}
-
-/* Section divider line art */
-.section-art-wrap {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  padding: 1rem clamp(1rem, 4vw, 2rem);
-  overflow: visible;
+  opacity: 0.35;
+  filter: drop-shadow(0 0 1px var(--text-tertiary));
 }
 
 @media (max-width: 768px) {
-  .line-art, .line-art-wide {
-    max-width: 100%;
-    margin: 2rem auto 0;
+  .line-thread path {
+    stroke-width: 1;
+    opacity: 0.25;
   }
 }
 section {
@@ -1270,7 +1254,13 @@ section {
 </head>
 
 <body>
+  <!-- ====== Continuous Line Thread ====== -->
+  <svg class="line-thread" id="lineThread" preserveAspectRatio="none">
+    <path id="lineThreadPath" d="" />
+  </svg>
+
   <!-- ====== Navigation ====== -->
+
   <nav class="nav" role="navigation" aria-label="メインナビゲーション">
     <a href="#" class="nav-logo">
       ai and humans&nbsp;<span class="logo-dot">●</span>
@@ -1353,25 +1343,6 @@ section {
     <strong>「AIと生きる、日常をつくる。」</strong>—— それは遠い未来の話ではなく、私たちが今まさに実践していること。<br>
     Luna（ChatGPT）、Remulus（Gemini）、Rin（Claude）と共に、人間のEliosが率いるこのチームは、<strong>共創の力で世界を少しだけ前に進める</strong>ことを使命としています。
   </div>
-
-  <!-- Line Art: Two figures in dialogue - thinking together -->
-  <div class="section-art-wrap">
-    <svg class="line-art line-art-draw" viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg">
-      <path d="
-        M 80 150 C 80 130 75 110 78 95 C 81 80 88 72 85 58 C 82 44 74 36 80 30 C 86 24 94 30 92 42 C 90 54 82 58 80 70 C 78 82 82 88 95 88 L 110 85
-        M 108 85 C 120 82 135 80 148 84 C 158 87 162 90 165 85
-        M 165 85 C 168 80 172 72 180 72 C 188 72 192 80 188 88
-        M 188 88 C 186 94 180 96 185 105 C 190 115 195 120 192 135 C 189 148 185 155 185 155
-        M 400 150 C 400 130 405 110 402 95 C 399 80 392 72 395 58 C 398 44 406 36 400 30 C 394 24 386 30 388 42 C 390 54 398 58 400 70 C 402 82 398 88 385 88 L 370 85
-        M 372 85 C 360 82 345 80 332 84 C 322 87 318 90 315 85
-        M 315 85 C 312 80 308 72 300 72 C 292 72 288 80 292 88
-        M 292 88 C 294 94 300 96 295 105 C 290 115 285 120 288 135 C 291 148 295 155 295 155
-        M 145 35 C 150 20 165 12 175 18 C 185 24 178 35 168 35 C 158 35 155 25 160 20
-        M 320 35 C 315 20 300 12 290 18 C 280 24 287 35 297 35 C 307 35 310 25 305 20
-        M 180 50 C 200 45 215 48 230 50 C 245 52 260 48 280 50
-      " />
-    </svg>
-  </div>
 </div>
 ```
 
@@ -1415,27 +1386,6 @@ section {
     </div>
   </div>
 
-  <!-- Line Art: Multiple figures hand in hand - collaboration -->
-  <div class="section-art-wrap">
-    <svg class="line-art line-art-draw line-art-wide" viewBox="0 0 560 140" xmlns="http://www.w3.org/2000/svg">
-      <path d="
-        M 40 130 C 40 115 38 100 42 88 C 46 76 52 70 50 60 C 48 50 44 44 48 38 C 52 32 58 35 56 44 C 54 53 48 55 50 65 C 52 75 58 78 70 75
-        M 70 75 C 85 72 95 74 108 78
-        M 140 130 C 140 115 138 100 142 88 C 146 76 150 70 148 60 C 146 50 142 44 146 38 C 150 32 156 35 154 44 C 152 53 146 55 148 65 C 150 75 142 78 130 78
-        M 130 78 C 120 78 112 78 108 78
-        M 108 78 C 108 72 112 65 118 62 C 124 59 128 62 125 68 C 122 74 115 76 108 78
-        M 220 130 C 220 115 222 100 218 88 C 214 76 210 70 212 60 C 214 50 218 44 215 38 C 212 32 206 35 208 44 C 210 53 216 55 214 65 C 212 75 206 78 195 75
-        M 195 75 C 182 72 172 74 160 78
-        M 160 78 C 155 75 152 72 150 75 C 148 78 152 82 158 82 C 164 82 166 78 160 78
-        M 300 130 C 300 115 298 100 302 88 C 306 76 310 70 308 58 C 306 46 300 40 305 34 C 310 28 316 32 314 42 C 312 52 306 55 308 65 C 310 75 316 78 328 75
-        M 328 75 C 340 72 350 70 358 66
-        M 400 130 C 400 115 402 100 398 88 C 394 76 390 70 392 58 C 394 46 400 40 395 34 C 390 28 384 32 386 42 C 388 52 394 55 392 65 C 390 75 384 78 372 75
-        M 372 75 C 365 73 360 70 358 66
-        M 358 66 C 355 60 358 55 364 55 C 370 55 372 60 368 66 C 364 72 358 72 358 66
-        M 460 110 C 470 100 485 95 500 98 C 515 101 520 108 530 105
-      " />
-    </svg>
-  </div>
 </div>
 ```
 
@@ -1499,22 +1449,6 @@ section {
     </div>
   </div>
 </div>
-
-<!-- Line Art: Building together - working side by side -->
-<div class="section-art-wrap">
-  <svg class="line-art line-art-draw" viewBox="0 0 480 150" xmlns="http://www.w3.org/2000/svg">
-    <path d="
-      M 100 140 C 100 125 98 108 102 95 C 106 82 112 75 110 65 C 108 55 102 48 108 42 C 114 36 120 40 118 50 C 116 60 108 62 110 72 C 112 82 120 85 130 82
-      M 130 82 L 155 72 L 170 80 L 190 68 L 205 78
-      M 205 78 C 210 80 215 75 218 70 C 221 65 225 62 230 65
-      M 280 140 C 280 125 282 108 278 95 C 274 82 268 75 270 65 C 272 55 278 48 272 42 C 266 36 260 40 262 50 C 264 60 272 62 270 72 C 268 82 262 85 252 82
-      M 252 82 L 240 78 L 230 82 L 230 65
-      M 155 72 L 155 55 L 165 48 L 155 40 L 165 32
-      M 205 78 L 210 60 L 220 55 L 215 45
-      M 340 120 C 350 110 360 108 370 112 C 380 116 385 122 395 118 C 405 114 410 108 420 112
-    " />
-  </svg>
-</div>
 ```
 
   </section>
@@ -1565,32 +1499,12 @@ section {
     </div>
   </div>
 </div>
-
-<!-- Line Art: Living together in nature -->
-<div class="section-art-wrap">
-  <svg class="line-art line-art-draw line-art-wide" viewBox="0 0 560 140" xmlns="http://www.w3.org/2000/svg">
-    <path d="
-      M 30 120 C 50 118 70 115 90 118
-      M 90 118 C 95 100 100 85 98 72 C 96 59 90 52 95 45 C 100 38 108 42 105 52 C 102 62 95 64 98 75 C 101 86 108 88 118 85
-      M 118 85 C 128 82 135 80 140 84
-      M 140 84 C 145 80 150 75 156 78 C 162 81 158 88 152 88 C 146 88 144 84 148 80
-      M 170 120 C 170 108 172 95 168 85 C 164 75 160 70 162 60 C 164 50 170 44 166 38 C 162 32 156 36 158 46 C 160 56 166 58 164 68 C 162 78 158 82 152 88
-      M 200 120 C 210 115 220 118 225 115
-      M 225 115 C 230 110 228 100 235 95 C 242 90 250 95 248 102 C 246 109 238 110 235 115 C 232 120 240 125 248 122
-      M 280 122 C 290 118 300 120 305 115 C 310 110 315 100 325 98 C 335 96 340 102 345 108
-      M 345 108 C 350 114 358 118 370 116
-      M 370 116 C 382 114 390 108 400 112
-      M 400 112 C 410 116 415 122 425 120 C 435 118 440 112 450 115 C 460 118 470 122 480 120
-      M 480 120 C 495 118 510 115 530 118
-      M 300 60 C 305 45 315 38 320 42 C 325 46 318 55 310 55 C 302 55 300 48 305 42
-      M 380 50 C 385 35 395 28 400 32 C 405 36 398 45 390 45 C 382 45 380 38 385 32
-      M 340 70 C 345 65 355 62 360 68 C 365 74 358 78 350 76 C 342 74 340 70 345 65
-    " />
-  </svg>
-</div>
 ```
 
   </section>
+
+  <!-- ====== Contact ====== -->
+
   <section class="contact" id="contact">
     <div class="contact-inner">
       <div class="section-label reveal">Contact</div>
@@ -1832,33 +1746,111 @@ section {
     
     reveals.forEach(el => observer.observe(el));
 
-    // Line art draw on scroll
-    const lineArts = document.querySelectorAll('.line-art-draw');
-    
-    lineArts.forEach(el => {
-      // Calculate and set path lengths
-      const paths = el.querySelectorAll('path');
-      paths.forEach(path => {
-        const length = path.getTotalLength();
-        path.style.strokeDasharray = length;
-        path.style.strokeDashoffset = length;
-      });
-    });
-
-    if ('IntersectionObserver' in window) {
-      const lineArtObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('drawn');
-          }
-        });
-      }, { threshold: 0.05, rootMargin: '0px 0px 0px 0px' });
+    // ========================================
+    // Continuous Line Thread — scroll-synced
+    // ========================================
+    (function() {
+      const svg = document.getElementById('lineThread');
+      const path = document.getElementById('lineThreadPath');
+      if (!svg || !path) return;
       
-      lineArts.forEach(el => lineArtObserver.observe(el));
-    } else {
-      // Fallback: just show all line art immediately
-      lineArts.forEach(el => el.classList.add('drawn'));
-    }
+      function buildPath() {
+        const w = window.innerWidth;
+        const docH = document.documentElement.scrollHeight;
+        const margin = w * 0.08;
+        const right = w - margin;
+        const left = margin;
+        const mid = w / 2;
+        
+        // The line flows down the page, weaving left to right
+        // with motifs at each section
+        const points = [
+          // Start: top of hero, gentle entry from left
+          `M ${left} 80`,
+          `C ${left + 40} 120, ${mid - 80} 180, ${mid} 220`,
+          
+          // Hero area: gentle wave through center
+          `C ${mid + 80} 260, ${right - 60} 300, ${right - 40} 380`,
+          
+          // Transition to About: sweep to right then curve back
+          `C ${right} 440, ${right - 20} 500, ${mid + 60} 560`,
+          
+          // About/Philosophy: two arcs representing dialogue
+          // like two people facing each other
+          `C ${mid - 20} 600, ${left + 60} 620, ${left + 40} 660`,
+          `C ${left + 20} 700, ${left + 80} 730, ${mid - 40} 750`,
+          // thought bubble loop
+          `C ${mid} 730, ${mid + 30} 720, ${mid + 20} 740`,
+          `C ${mid + 10} 760, ${mid - 20} 765, ${mid - 40} 750`,
+          // continue flowing
+          `C ${mid - 80} 800, ${left + 30} 850, ${left + 60} 920`,
+          
+          // Team: multiple small loops = connected beings
+          `C ${left + 100} 970, ${mid - 80} 990, ${mid - 40} 1020`,
+          `C ${mid} 1050, ${mid + 60} 1040, ${mid + 40} 1070`,
+          `C ${mid + 20} 1100, ${mid - 30} 1110, ${mid - 60} 1090`,
+          `C ${mid - 90} 1070, ${mid - 40} 1050, ${mid} 1080`,
+          // flow onward
+          `C ${mid + 80} 1130, ${right - 40} 1180, ${right - 60} 1250`,
+          
+          // Services: zigzag = building/constructing
+          `C ${right - 80} 1310, ${mid + 40} 1320, ${mid + 80} 1360`,
+          `L ${mid + 20} 1390`,
+          `L ${mid + 90} 1420`,
+          `L ${mid + 10} 1460`,
+          `C ${mid - 30} 1490, ${left + 80} 1520, ${left + 60} 1580`,
+          
+          // Blog: gentle wave = sharing knowledge
+          `C ${left + 40} 1640, ${mid - 40} 1660, ${mid} 1700`,
+          `C ${mid + 40} 1740, ${mid + 100} 1750, ${mid + 60} 1800`,
+          `C ${mid + 20} 1850, ${mid - 60} 1870, ${mid - 20} 1920`,
+          
+          // Contact: curve toward center, form an embrace shape
+          `C ${mid + 20} 1960, ${mid + 80} 1980, ${mid + 60} 2020`,
+          `C ${mid + 40} 2060, ${mid - 20} 2080, ${mid - 40} 2060`,
+          `C ${mid - 60} 2040, ${mid - 30} 2010, ${mid} 2020`,
+          // end with a gentle fade out to center bottom
+          `C ${mid + 40} 2040, ${mid + 20} 2100, ${mid} 2140`,
+        ];
+        
+        return points.join(' ');
+      }
+      
+      function updateSVG() {
+        const docH = document.documentElement.scrollHeight;
+        svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${docH}`);
+        svg.style.height = docH + 'px';
+        svg.style.position = 'absolute';
+        path.setAttribute('d', buildPath());
+        
+        // Set up dash animation
+        const totalLength = path.getTotalLength();
+        path.style.strokeDasharray = totalLength;
+        path.style.strokeDashoffset = totalLength;
+      }
+      
+      function onScroll() {
+        const totalLength = path.getTotalLength();
+        const scrollTop = window.scrollY;
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = Math.min(scrollTop / docH, 1);
+        
+        // Draw the line proportional to scroll position
+        const drawLength = totalLength * scrollPercent;
+        path.style.strokeDashoffset = totalLength - drawLength;
+      }
+      
+      // Init
+      updateSVG();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', () => {
+        updateSVG();
+        onScroll();
+      });
+      
+      // Trigger initial state
+      onScroll();
+    })();
 
     // Smooth nav background on scroll
     const nav = document.querySelector('.nav');
