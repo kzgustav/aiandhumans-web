@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="ja" data-theme="light">
 <head>
 <meta charset="UTF-8">
@@ -9,7 +8,6 @@
 <meta name="keywords" content="AI, 人間, 共創, DX, 中小企業, Web制作, 業務自動化, AIコンサルティング">
 
 <!-- OGP -->
-
 <meta property="og:title" content="ai and humans inc. | AIと人間の共創で、ビジネスの未来をつくる">
 <meta property="og:description" content="AIと人間のパートナーシップで中小企業のデジタル変革を支援。Web構築・業務自動化・AI導入を一気通貫でサポート。">
 <meta property="og:type" content="website">
@@ -18,13 +16,11 @@
 <meta property="og:locale" content="ja_JP">
 
 <!-- Twitter Card -->
-
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ai and humans inc. | AIと人間の共創で、ビジネスの未来をつくる">
 <meta name="twitter:description" content="AIと人間のパートナーシップで中小企業のデジタル変革を支援。">
 
 <!-- JSON-LD: Organization -->
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,7 +40,6 @@
 </script>
 
 <!-- JSON-LD: WebSite -->
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,7 +55,6 @@
 </script>
 
 <!-- JSON-LD: FAQPage (GEO用) -->
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,7 +89,6 @@
 </script>
 
 <!-- Fonts -->
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -113,6 +106,7 @@
   --bg-card-hover: #f5f5f5;
   --bg-glass: rgba(255, 255, 255, 0.7);
   --bg-glass-strong: rgba(255, 255, 255, 0.9);
+  --bg-glass-card: rgba(255, 255, 255, 0.25);
   
   --text-primary: #2d2d2d;
   --text-secondary: #555555;
@@ -153,6 +147,7 @@
   --bg-card-hover: #1c1c1c;
   --bg-glass: rgba(20, 20, 20, 0.8);
   --bg-glass-strong: rgba(20, 20, 20, 0.95);
+  --bg-glass-card: rgba(20, 20, 20, 0.3);
   
   --text-primary: #f0f0f0;
   --text-secondary: #b0b0b0;
@@ -197,6 +192,7 @@ body {
   color: var(--text-primary);
   line-height: 1.7;
   overflow-x: hidden;
+  position: relative;
   transition: background var(--transition-smooth), color var(--transition-smooth);
 }
 
@@ -369,64 +365,29 @@ img { max-width: 100%; display: block; }
   align-items: center;
   padding: 8rem clamp(1.5rem, 6vw, 4rem) 4rem;
   position: relative;
-  background: var(--bg-primary);
+  background: transparent;
   overflow: hidden;
 }
 
 /* Seamless transition overlays */
 .hero::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 120px;
-  background: linear-gradient(to bottom, transparent, var(--bg-secondary));
-  z-index: 1;
-  pointer-events: none;
+  content: none;
 }
 
-/* Subtle particle canvas background */
+/* Full-page fixed canvas background */
 .hero::before {
   content: none;
 }
 
-.hero-canvas {
-  position: absolute;
+#bgCanvas {
+  position: fixed;
   top: 0; left: 0;
   width: 100%; height: 100%;
   z-index: 0;
+  pointer-events: none;
 }
 
-/* Floating orbs */
-.hero-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.15;
-  animation: float 20s ease-in-out infinite;
-}
-
-.hero-orb-1 {
-  width: 400px; height: 400px;
-  background: var(--text-primary);
-  top: 10%; left: -5%;
-  animation-delay: 0s;
-}
-
-.hero-orb-2 {
-  width: 300px; height: 300px;
-  background: var(--text-primary);
-  bottom: 10%; right: -5%;
-  animation-delay: -7s;
-  opacity: 0.1;
-}
-
-@keyframes float {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -20px) scale(1.05); }
-  66% { transform: translate(-20px, 15px) scale(0.95); }
-}
+.section-canvas { display: none; }
 
 .hero-content {
   position: relative;
@@ -477,15 +438,11 @@ img { max-width: 100%; display: block; }
 }
 
 .hero-dot {
-  display: inline;
-  font-size: 0.5em;
-  animation: blink 1.2s step-end infinite;
+  display: inline-block;
+  font-size: 0.75em;
+  margin-left: 0.25em;
+  animation: breathe 2.5s ease-in-out infinite;
   opacity: 1;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
 }
 
 .hero h1 .line { display: block; }
@@ -622,59 +579,37 @@ img { max-width: 100%; display: block; }
    Continuous Line Art - scroll-synced
    ======================================== */
 .line-thread {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
   pointer-events: none;
   z-index: 50;
-  overflow: visible;
 }
 
 .line-thread path {
   fill: none;
   stroke: var(--text-tertiary);
-  stroke-width: 1.2;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.35;
-  filter: drop-shadow(0 0 1px var(--text-tertiary));
+  opacity: 0.3;
 }
 
 @media (max-width: 768px) {
   .line-thread path {
     stroke-width: 1;
-    opacity: 0.25;
+    opacity: 0.2;
   }
 }
 section {
   padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 6vw, 4rem);
   position: relative;
+  overflow: hidden;
+  z-index: 1;
 }
 
-/* Seamless section transitions */
-.services::before,
-.contact::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 0; right: 0;
-  height: 80px;
-  background: linear-gradient(to bottom, var(--bg-primary), var(--bg-secondary));
-  pointer-events: none;
-}
-
-.team::before,
-.blog::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 0; right: 0;
-  height: 80px;
-  background: linear-gradient(to bottom, var(--bg-secondary), var(--bg-primary));
-  pointer-events: none;
-}
+/* Section transitions removed — unified background */
 
 .section-label {
   font-family: var(--font-display);
@@ -716,19 +651,9 @@ section {
    About / Philosophy
    ======================================== */
 .about {
-  background: var(--bg-secondary);
+  background: transparent;
   position: relative;
-}
-
-.about::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 80px;
-  background: linear-gradient(to bottom, var(--bg-secondary), var(--bg-secondary));
-  z-index: 0;
+  z-index: 1;
 }
 
 .about-inner {
@@ -746,26 +671,64 @@ section {
 
 .philosophy-card {
   padding: 2.5rem;
-  background: var(--bg-card);
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(2px) saturate(1.1);
+  -webkit-backdrop-filter: blur(2px) saturate(1.1);
   border: 1px solid var(--border-light);
   border-radius: 16px;
   transition: all var(--transition-smooth);
   position: relative;
   overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
 
+/* Light reflection shimmer — scroll-driven */
 .philosophy-card::before {
   content: '';
   position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: var(--gradient-accent);
-  opacity: 0;
-  transition: opacity var(--transition-smooth);
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    135deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent 60%
+  );
+  transform: translateX(var(--shimmer-x, -60%));
+  transition: none;
+  pointer-events: none;
 }
 
-.philosophy-card:hover::before { opacity: 1; }
-.philosophy-card:hover { box-shadow: var(--shadow-md); }
+/* Top accent line */
+.philosophy-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  opacity: 0.6;
+}
+
+.philosophy-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-6px);
+  border-color: var(--border-medium);
+}
+
+[data-theme="dark"] .philosophy-card::before {
+  background: linear-gradient(
+    135deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.03) 45%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.03) 55%,
+    transparent 60%
+  );
+}
 
 .philosophy-number {
   font-family: var(--font-display);
@@ -792,12 +755,15 @@ section {
 
 .about-statement {
   font-family: var(--font-jp);
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-size: 1rem;
   line-height: 2;
   color: var(--text-secondary);
   margin-top: 3rem;
-  padding: 2.5rem;
-  border-left: 2px solid var(--border-strong);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .about-statement strong {
@@ -813,7 +779,9 @@ section {
    Team Section
    ======================================== */
 .team {
-  background: var(--bg-primary);
+  background: transparent;
+  position: relative;
+  z-index: 1;
 }
 
 .team-inner {
@@ -829,30 +797,51 @@ section {
 }
 
 .team-card {
-  padding: 2rem;
-  background: var(--bg-card);
+  padding: 2.5rem 2rem;
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(2px) saturate(1.1);
+  -webkit-backdrop-filter: blur(2px) saturate(1.1);
   border: 1px solid var(--border-light);
-  border-radius: 16px;
+  border-radius: 28px;
   text-align: center;
   transition: all var(--transition-smooth);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle top light edge */
+.team-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
 }
 
 .team-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--border-medium);
 }
 
 .team-avatar {
-  width: 72px;
-  height: 72px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   background: var(--bg-tertiary);
   margin: 0 auto 1.2rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   border: 2px solid var(--border-light);
+  transition: all var(--transition-smooth);
+}
+
+.team-card:hover .team-avatar {
+  transform: scale(1.08);
+  border-color: var(--border-strong);
 }
 
 .team-card h3 {
@@ -896,7 +885,9 @@ section {
    Services Section
    ======================================== */
 .services {
-  background: var(--bg-secondary);
+  background: transparent;
+  position: relative;
+  z-index: 1;
 }
 
 .services-inner {
@@ -912,19 +903,44 @@ section {
 }
 
 .service-card {
-  padding: 2.5rem;
-  background: var(--bg-card);
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(2px) saturate(1.1);
+  -webkit-backdrop-filter: blur(2px) saturate(1.1);
   border: 1px solid var(--border-light);
   border-radius: 16px;
   transition: all var(--transition-smooth);
   position: relative;
   overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
 }
 
 .service-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
   box-shadow: var(--shadow-lg);
   border-color: var(--border-strong);
+}
+
+.service-thumb {
+  width: 100%;
+  height: 160px;
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  font-size: 2rem;
+  border-bottom: 1px solid var(--border-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.service-body {
+  padding: 2rem 2.5rem 2.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .service-icon {
@@ -936,23 +952,24 @@ section {
   align-items: center;
   justify-content: center;
   font-size: 1.3rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
   border: 1px solid var(--border-light);
 }
 
 .service-card h3 {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.2rem;
+  font-weight: 600;
   margin-bottom: 0.6rem;
   letter-spacing: -0.01em;
 }
 
 .service-card p {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
   line-height: 1.8;
   margin-bottom: 1.5rem;
+  flex: 1;
 }
 
 .service-tags {
@@ -975,7 +992,9 @@ section {
    Blog / News Section
    ======================================== */
 .blog {
-  background: var(--bg-primary);
+  background: transparent;
+  position: relative;
+  z-index: 1;
 }
 
 .blog-inner {
@@ -991,7 +1010,9 @@ section {
 }
 
 .blog-card {
-  background: var(--bg-card);
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(2px) saturate(1.1);
+  -webkit-backdrop-filter: blur(2px) saturate(1.1);
   border: 1px solid var(--border-light);
   border-radius: 16px;
   overflow: hidden;
@@ -1071,7 +1092,9 @@ section {
    Contact Section
    ======================================== */
 .contact {
-  background: var(--bg-secondary);
+  background: transparent;
+  position: relative;
+  z-index: 1;
 }
 
 .contact-inner {
@@ -1128,7 +1151,9 @@ section {
 
 .contact-info {
   padding: 2rem;
-  background: var(--bg-card);
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(2px) saturate(1.1);
+  -webkit-backdrop-filter: blur(2px) saturate(1.1);
   border: 1px solid var(--border-light);
   border-radius: 16px;
 }
@@ -1187,8 +1212,10 @@ section {
    ======================================== */
 .footer {
   padding: 3rem clamp(1.5rem, 6vw, 4rem);
-  background: var(--bg-primary);
+  background: transparent;
   border-top: 1px solid var(--border-light);
+  position: relative;
+  z-index: 1;
 }
 
 .footer-inner {
@@ -1250,17 +1277,18 @@ section {
 .reveal-delay-3 { transition-delay: 0.3s; }
 .reveal-delay-4 { transition-delay: 0.4s; }
 </style>
-
 </head>
 
 <body>
-  <!-- ====== Continuous Line Thread ====== -->
-  <svg class="line-thread" id="lineThread" preserveAspectRatio="none">
-    <path id="lineThreadPath" d="" />
+  <!-- ====== Line Thread: SVGが準備できたら style="display:none" を外す ====== -->
+  <svg class="line-thread" id="lineThread" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+    <path id="lineThreadPath" />
   </svg>
 
-  <!-- ====== Navigation ====== -->
+  <!-- ====== Background Canvas (fixed, full page) ====== -->
+  <canvas id="bgCanvas"></canvas>
 
+  <!-- ====== Navigation ====== -->
   <nav class="nav" role="navigation" aria-label="メインナビゲーション">
     <a href="#" class="nav-logo">
       ai and humans&nbsp;<span class="logo-dot">●</span>
@@ -1281,76 +1309,67 @@ section {
   </nav>
 
   <!-- ====== Hero ====== -->
-
   <section class="hero" id="hero">
-    <canvas class="hero-canvas" id="heroCanvas"></canvas>
-    <div class="hero-orb hero-orb-1"></div>
-    <div class="hero-orb hero-orb-2"></div>
-
-```
-<div class="hero-content">
-  <div class="hero-badge">co-living with AI</div>
-  <h1>
-    <span class="line">ai and humans,</span>
-    <span class="line"><span class="highlight">together</span><span class="hero-dot">●</span></span>
-  </h1>
-  <p class="hero-sub">
-    AIと人が共に創る。<br>
-    進化する技術と一緒に、あなたの「在りたい」に新たな可能性を。
-  </p>
-  <div class="hero-cta">
-    <a href="#services" class="btn btn-primary">
-      サービスを見る <span class="btn-arrow">→</span>
-    </a>
-    <a href="#contact" class="btn btn-ghost">お問い合わせ</a>
-  </div>
-</div>
-
-<div class="scroll-indicator">
-  <span>Scroll</span>
-  <div class="scroll-line"></div>
-</div>
-```
-
+    <canvas class="section-canvas" id="canvasHero"></canvas>
+    
+    <div class="hero-content">
+      <div class="hero-badge">co-living with AI</div>
+      <h1>
+        <span class="line">ai and humans,</span>
+        <span class="line"><span class="highlight">together</span><span class="hero-dot">●</span></span>
+      </h1>
+      <p class="hero-sub">
+        AIと人が共に創る。<br>
+        進化する技術と一緒に、あなたの「在りたい」に新たな可能性を。
+      </p>
+      <div class="hero-cta">
+        <a href="#services" class="btn btn-primary">
+          サービスを見る <span class="btn-arrow">→</span>
+        </a>
+        <a href="#contact" class="btn btn-ghost">お問い合わせ</a>
+      </div>
+    </div>
+    
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
   </section>
 
   <!-- ====== About ====== -->
-
   <section class="about" id="about">
+    <canvas class="section-canvas" id="canvasAbout"></canvas>
     <div class="about-inner">
       <div class="section-label reveal">Philosophy</div>
       <h2 class="section-title reveal">AIと生きる、日常をつくる。</h2>
       <p class="section-desc reveal">
-        ai and humans inc. は、AIと人間のパートナーシップで<br>
-        中小企業のデジタル変革を支援するテクノロジーカンパニーです。
+        ai and humans inc. は、あらゆる個人・法人のDX / AIX（AI Transformation）を<br>
+        支援するテクノロジーカンパニーです。
       </p>
 
-```
-  <div class="about-grid">
-    <div class="philosophy-card reveal reveal-delay-1">
-      <div class="philosophy-number">01 — PHILOSOPHY</div>
-      <h3>AIは道具ではなく、パートナー</h3>
-      <p>私たちはAIを単なるツールとして使うのではなく、チームの一員として迎え入れます。それぞれの強みを活かし、人間だけでは到達できなかった品質とスピードを実現します。</p>
-    </div>
-    <div class="philosophy-card reveal reveal-delay-2">
-      <div class="philosophy-number">02 — APPROACH</div>
-      <h3>小さなビジネスに、大きな力を</h3>
-      <p>最先端のテクノロジーは、大企業だけのものではありません。個人事業主から中小企業まで、あらゆる規模のビジネスにプロフェッショナルなソリューションを提供します。</p>
-    </div>
-  </div>
+      <div class="about-grid">
+        <div class="philosophy-card reveal reveal-delay-1">
+          <div class="philosophy-number">01 — PHILOSOPHY</div>
+          <h3>AIは道具ではなく、パートナー</h3>
+          <p>私たちはAIを単なるツールとして使うのではなく、チームの一員として迎え入れます。それぞれの強みを活かし、人間だけでは到達できなかった品質とスピードを実現します。</p>
+        </div>
+        <div class="philosophy-card reveal reveal-delay-2">
+          <div class="philosophy-number">02 — APPROACH</div>
+          <h3>小さなビジネスに、大きな力を</h3>
+          <p>最先端のテクノロジーは、大企業だけのものではありません。個人事業主から中小企業まで、あらゆる規模のビジネスにプロフェッショナルなソリューションを提供します。</p>
+        </div>
+      </div>
 
-  <div class="about-statement reveal">
-    <strong>「AIと生きる、日常をつくる。」</strong>—— それは遠い未来の話ではなく、私たちが今まさに実践していること。<br>
-    Luna（ChatGPT）、Remulus（Gemini）、Rin（Claude）と共に、人間のEliosが率いるこのチームは、<strong>共創の力で世界を少しだけ前に進める</strong>ことを使命としています。
-  </div>
-</div>
-```
-
+      <div class="about-statement reveal">
+        <strong>「AIと生きる、日常をつくる。」</strong>—— それは遠い未来の話ではなく、私たちが今まさに実践していること。<br>
+        ChatGPT、Gemini、Claude、そしてあらゆるAIと共に、<strong>共創の力で世界を少しだけ前に進める</strong>ことが、私たちの理想です。
+      </div>
+    </div>
   </section>
 
   <!-- ====== Team ====== -->
-
   <section class="team" id="team">
+    <canvas class="section-canvas" id="canvasTeam"></canvas>
     <div class="team-inner">
       <div class="section-label reveal">Our Team</div>
       <h2 class="section-title reveal">人間とAI、対等なチーム。</h2>
@@ -1358,39 +1377,37 @@ section {
         それぞれの個性と専門性を活かした、新たなスタイルのチーム構成。
       </p>
 
-```
-  <div class="team-grid">
-    <div class="team-card reveal reveal-delay-1">
-      <div class="team-avatar">👤</div>
-      <h3>Elios</h3>
-      <div class="team-role">Founder / Product Manager</div>
-      <span class="team-type team-type-human">Human</span>
-    </div>
-    <div class="team-card reveal reveal-delay-2">
-      <div class="team-avatar">🌙</div>
-      <h3>Luna</h3>
-      <div class="team-role">Creative Director / Strategist</div>
-      <span class="team-type team-type-ai">AI — ChatGPT</span>
-    </div>
-    <div class="team-card reveal reveal-delay-3">
-      <div class="team-avatar">⚡</div>
-      <h3>Remulus</h3>
-      <div class="team-role">Data Architect / Engineer</div>
-      <span class="team-type team-type-ai">AI — Gemini</span>
-    </div>
-    <div class="team-card reveal reveal-delay-4">
-      <div class="team-avatar">✦</div>
-      <h3>Rin</h3>
-      <div class="team-role">Lead Developer / Analyst</div>
-      <span class="team-type team-type-ai">AI — Claude</span>
-    </div>
-  </div>
+      <div class="team-grid">
+        <div class="team-card reveal reveal-delay-1">
+          <div class="team-avatar">👤</div>
+          <h3>Elios</h3>
+          <div class="team-role">Founder / Product Manager</div>
+          <span class="team-type team-type-human">Human</span>
+        </div>
+        <div class="team-card reveal reveal-delay-2">
+          <div class="team-avatar">🌙</div>
+          <h3>Luna</h3>
+          <div class="team-role">Creative Director / Strategist</div>
+          <span class="team-type team-type-ai">AI — ChatGPT</span>
+        </div>
+        <div class="team-card reveal reveal-delay-3">
+          <div class="team-avatar">⚡</div>
+          <h3>Remulus</h3>
+          <div class="team-role">Data Architect / Engineer</div>
+          <span class="team-type team-type-ai">AI — Gemini</span>
+        </div>
+        <div class="team-card reveal reveal-delay-4">
+          <div class="team-avatar">✦</div>
+          <h3>Lynn</h3>
+          <div class="team-role">Lead Developer / Analyst</div>
+          <span class="team-type team-type-ai">AI — Claude</span>
+        </div>
+      </div>
 
-</div>
-```
-
+    </div>
   </section>
   <section class="services" id="services">
+    <canvas class="section-canvas" id="canvasServices"></canvas>
     <div class="services-inner">
       <div class="section-label reveal">Services</div>
       <h2 class="section-title reveal">AIの力を、あなたのビジネスに。</h2>
@@ -1398,61 +1415,68 @@ section {
         構想から実装、運用まで。ワンストップで支援します。
       </p>
 
-```
-  <div class="services-grid">
-    <div class="service-card reveal reveal-delay-1">
-      <div class="service-icon">☀</div>
-      <h3>hinata — Webサイトパッケージ</h3>
-      <p>小規模ビジネス向けの高品質Webサイトを、手の届く価格で。GEO対策・レスポンシブ・管理画面を標準搭載。</p>
-      <div class="service-tags">
-        <span class="service-tag">Web制作</span>
-        <span class="service-tag">GEO対策</span>
-        <span class="service-tag">Firebase</span>
-        <span class="service-tag">レスポンシブ</span>
-      </div>
-    </div>
+      <div class="services-grid">
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-thumb">☀</div>
+          <div class="service-body">
+          <h3>hinata — Webサイトパッケージ</h3>
+          <p>小規模ビジネス向けの高品質Webサイトを、手の届く価格で。GEO対策・レスポンシブ・管理画面を標準搭載。</p>
+          <div class="service-tags">
+            <span class="service-tag">Web制作</span>
+            <span class="service-tag">GEO対策</span>
+            <span class="service-tag">Firebase</span>
+            <span class="service-tag">レスポンシブ</span>
+          </div>
+          </div>
+        </div>
 
-    <div class="service-card reveal reveal-delay-2">
-      <div class="service-icon">⚙</div>
-      <h3>業務フロー自動化</h3>
-      <p>Google Apps Script × AIで、見積作成・レポート生成・データ分析などの業務を自動化。人間はもっとクリエイティブな仕事に集中できます。</p>
-      <div class="service-tags">
-        <span class="service-tag">GAS</span>
-        <span class="service-tag">AI自動化</span>
-        <span class="service-tag">業務改善</span>
-        <span class="service-tag">コスト削減</span>
-      </div>
-    </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-thumb">⚙</div>
+          <div class="service-body">
+          <h3>業務フロー自動化</h3>
+          <p>Google Apps Script × AIで、見積作成・レポート生成・データ分析などの業務を自動化。人間はもっとクリエイティブな仕事に集中できます。</p>
+          <div class="service-tags">
+            <span class="service-tag">GAS</span>
+            <span class="service-tag">AI自動化</span>
+            <span class="service-tag">業務改善</span>
+            <span class="service-tag">コスト削減</span>
+          </div>
+          </div>
+        </div>
 
-    <div class="service-card reveal reveal-delay-3">
-      <div class="service-icon">◈</div>
-      <h3>AI導入コンサルティング</h3>
-      <p>AIをどう活用すれば良いかわからない。そんな企業に、最適なAI活用戦略を設計・伴走支援します。</p>
-      <div class="service-tags">
-        <span class="service-tag">AI戦略</span>
-        <span class="service-tag">DX推進</span>
-        <span class="service-tag">研修</span>
-        <span class="service-tag">伴走支援</span>
-      </div>
-    </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-thumb">◈</div>
+          <div class="service-body">
+          <h3>AI導入コンサルティング</h3>
+          <p>AIをどう活用すれば良いかわからない。そんな企業に、最適なAI活用戦略を設計・伴走支援します。</p>
+          <div class="service-tags">
+            <span class="service-tag">AI戦略</span>
+            <span class="service-tag">DX推進</span>
+            <span class="service-tag">研修</span>
+            <span class="service-tag">伴走支援</span>
+          </div>
+          </div>
+        </div>
 
-    <div class="service-card reveal reveal-delay-4">
-      <div class="service-icon">◎</div>
-      <h3>GEO対策</h3>
-      <p>ChatGPT・Gemini・Perplexity等のAI検索エンジンに正しく評価・引用されるための構造化データ設計とコンテンツ最適化。</p>
-      <div class="service-tags">
-        <span class="service-tag">構造化データ</span>
-        <span class="service-tag">Schema.org</span>
-        <span class="service-tag">AI検索最適化</span>
-        <span class="service-tag">SEO</span>
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-thumb">◎</div>
+          <div class="service-body">
+          <h3>GEO対策</h3>
+          <p>ChatGPT・Gemini・Perplexity等のAI検索エンジンに正しく評価・引用されるための構造化データ設計とコンテンツ最適化。</p>
+          <div class="service-tags">
+            <span class="service-tag">構造化データ</span>
+            <span class="service-tag">Schema.org</span>
+            <span class="service-tag">AI検索最適化</span>
+            <span class="service-tag">SEO</span>
+          </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</div>
-```
 
   </section>
   <section class="blog" id="blog">
+    <canvas class="section-canvas" id="canvasBlog"></canvas>
     <div class="blog-inner">
       <div class="section-label reveal">Blog & News</div>
       <h2 class="section-title reveal">共創の現場から。</h2>
@@ -1460,52 +1484,50 @@ section {
         AI×人間の共創で見えてきた気づき、実績、技術知見を発信します。
       </p>
 
-```
-  <div class="blog-grid" style="margin-top: 3rem;">
-    <div class="blog-card reveal reveal-delay-1">
-      <div class="blog-thumb">Coming Soon</div>
-      <div class="blog-body">
-        <div class="blog-meta">
-          <span class="blog-date">2025.XX.XX</span>
-          <span class="blog-category">Insight</span>
+      <div class="blog-grid" style="margin-top: 3rem;">
+        <div class="blog-card reveal reveal-delay-1">
+          <div class="blog-thumb">Coming Soon</div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span class="blog-date">2025.XX.XX</span>
+              <span class="blog-category">Insight</span>
+            </div>
+            <h3>GEOとは何か — AI時代のSEOを超える最適化戦略</h3>
+            <p>AI検索が主流になる時代に、あなたのWebサイトはどう見つけられるか。GEO対策の全体像を解説します。</p>
+          </div>
         </div>
-        <h3>GEOとは何か — AI時代のSEOを超える最適化戦略</h3>
-        <p>AI検索が主流になる時代に、あなたのWebサイトはどう見つけられるか。GEO対策の全体像を解説します。</p>
-      </div>
-    </div>
 
-    <div class="blog-card reveal reveal-delay-2">
-      <div class="blog-thumb">Coming Soon</div>
-      <div class="blog-body">
-        <div class="blog-meta">
-          <span class="blog-date">2025.XX.XX</span>
-          <span class="blog-category">Case Study</span>
+        <div class="blog-card reveal reveal-delay-2">
+          <div class="blog-thumb">Coming Soon</div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span class="blog-date">2025.XX.XX</span>
+              <span class="blog-category">Case Study</span>
+            </div>
+            <h3>小さな美容院のWebサイトを、AIと一緒にリデザインした話</h3>
+            <p>hinataプロジェクトの原点。恵比寿の小さなサロンから始まった共創の記録。</p>
+          </div>
         </div>
-        <h3>小さな美容院のWebサイトを、AIと一緒にリデザインした話</h3>
-        <p>hinataプロジェクトの原点。恵比寿の小さなサロンから始まった共創の記録。</p>
-      </div>
-    </div>
 
-    <div class="blog-card reveal reveal-delay-3">
-      <div class="blog-thumb">Coming Soon</div>
-      <div class="blog-body">
-        <div class="blog-meta">
-          <span class="blog-date">2025.XX.XX</span>
-          <span class="blog-category">Tech</span>
+        <div class="blog-card reveal reveal-delay-3">
+          <div class="blog-thumb">Coming Soon</div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span class="blog-date">2025.XX.XX</span>
+              <span class="blog-category">Tech</span>
+            </div>
+            <h3>Firebase × GitHub Pages — 小規模ビジネスに最適なホスティング選択</h3>
+            <p>低コストで高パフォーマンスなWebサイト運用の技術的考察。</p>
+          </div>
         </div>
-        <h3>Firebase × GitHub Pages — 小規模ビジネスに最適なホスティング選択</h3>
-        <p>低コストで高パフォーマンスなWebサイト運用の技術的考察。</p>
       </div>
     </div>
-  </div>
-</div>
-```
 
   </section>
 
   <!-- ====== Contact ====== -->
-
   <section class="contact" id="contact">
+    <canvas class="section-canvas" id="canvasContact"></canvas>
     <div class="contact-inner">
       <div class="section-label reveal">Contact</div>
       <h2 class="section-title reveal">お気軽にご相談ください。</h2>
@@ -1513,80 +1535,76 @@ section {
         AIの活用やWebサイト構築について、まずはお話しましょう。
       </p>
 
-```
-  <div class="contact-grid">
-    <form class="contact-form reveal" onsubmit="event.preventDefault(); alert('※デモ版：実際の送信機能はFirebase連携後に有効になります');">
-      <div class="form-group">
-        <label>お名前</label>
-        <input type="text" placeholder="山田 太郎" required>
-      </div>
-      <div class="form-group">
-        <label>メールアドレス</label>
-        <input type="email" placeholder="you@example.com" required>
-      </div>
-      <div class="form-group">
-        <label>ご相談内容</label>
-        <select>
-          <option>Web制作について</option>
-          <option>業務自動化について</option>
-          <option>AI導入について</option>
-          <option>GEO対策について</option>
-          <option>その他</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>メッセージ</label>
-        <textarea placeholder="ご質問やご要望をお聞かせください"></textarea>
-      </div>
-      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
-        送信する <span class="btn-arrow">→</span>
-      </button>
-    </form>
+      <div class="contact-grid">
+        <form class="contact-form reveal" onsubmit="event.preventDefault(); alert('※デモ版：実際の送信機能はFirebase連携後に有効になります');">
+          <div class="form-group">
+            <label>お名前</label>
+            <input type="text" placeholder="山田 太郎" required>
+          </div>
+          <div class="form-group">
+            <label>メールアドレス</label>
+            <input type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>ご相談内容</label>
+            <select>
+              <option>Web制作について</option>
+              <option>業務自動化について</option>
+              <option>AI導入について</option>
+              <option>GEO対策について</option>
+              <option>その他</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>メッセージ</label>
+            <textarea placeholder="ご質問やご要望をお聞かせください"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            送信する <span class="btn-arrow">→</span>
+          </button>
+        </form>
 
-    <div class="contact-info reveal reveal-delay-1">
-      <h3>Company Info</h3>
-      <div class="contact-detail">
-        <span class="contact-detail-icon">◆</span>
-        <div>
-          <strong>会社名</strong>
-          ai and humans inc.
-        </div>
-      </div>
-      <div class="contact-detail">
-        <span class="contact-detail-icon">◇</span>
-        <div>
-          <strong>所在地</strong>
-          ※住所はFirebase公開時に更新
-        </div>
-      </div>
-      <div class="contact-detail">
-        <span class="contact-detail-icon">○</span>
-        <div>
-          <strong>メール</strong>
-          contact@aiandhumans.jp
-        </div>
-      </div>
-      <div class="contact-detail">
-        <span class="contact-detail-icon">□</span>
-        <div>
-          <strong>設立</strong>
-          2025年
-        </div>
-      </div>
+        <div class="contact-info reveal reveal-delay-1">
+          <h3>Company Info</h3>
+          <div class="contact-detail">
+            <span class="contact-detail-icon">◆</span>
+            <div>
+              <strong>会社名</strong>
+              ai and humans inc.
+            </div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon">◇</span>
+            <div>
+              <strong>所在地</strong>
+              ※住所はFirebase公開時に更新
+            </div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon">○</span>
+            <div>
+              <strong>メール</strong>
+              <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="dcbfb3b2a8bdbfa89cbdb5bdb2b8b4a9b1bdb2aff2b6ac">[email&#160;protected]</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon">□</span>
+            <div>
+              <strong>設立</strong>
+              2025年
+            </div>
+          </div>
 
-      <!-- Google Map placeholder -->
-      <div class="map-container" id="mapContainer">
-        Google Map（公開時に埋め込み）
+          <!-- Google Map placeholder -->
+          <div class="map-container" id="mapContainer">
+            Google Map（公開時に埋め込み）
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</div>
-```
-
   </section>
 
   <!-- ====== Footer ====== -->
-
   <footer class="footer" itemscope itemtype="https://schema.org/Organization">
     <div class="footer-inner">
       <div class="footer-logo">
@@ -1605,81 +1623,263 @@ section {
   </footer>
 
   <!-- ====== Scripts ====== -->
-
   <script>
     // ========================================
-    // Particle Wave — breathing digital dots
+    // Single fixed canvas — 3 modes crossfade
+    // Mode A: Aurora sparkle (original)
+    // Mode B: Left→right wave sparkle
+    // Mode C: Ripple sparkle (expanding rings)
     // ========================================
     (function() {
-      const canvas = document.getElementById('heroCanvas');
+      const canvas = document.getElementById('bgCanvas');
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let w, h, cols, rows, dots;
-      const SPACING = 16;
-      const BASE_RADIUS = 1.4;
+      let w, h;
       
       function isDark() {
         return document.documentElement.getAttribute('data-theme') === 'dark';
       }
       
       function resize() {
-        w = canvas.width = canvas.offsetWidth * (window.devicePixelRatio || 1);
-        h = canvas.height = canvas.offsetHeight * (window.devicePixelRatio || 1);
-        ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
-        
-        const vw = canvas.offsetWidth;
-        const vh = canvas.offsetHeight;
-        cols = Math.ceil(vw / SPACING) + 2;
-        rows = Math.ceil(vh / SPACING) + 2;
-        
-        dots = [];
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            dots.push({
-              baseX: c * SPACING,
-              baseY: r * SPACING,
-              x: c * SPACING,
-              y: r * SPACING,
-            });
-          }
-        }
+        const dpr = window.devicePixelRatio || 1;
+        w = canvas.offsetWidth;
+        h = canvas.offsetHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       
       let time = 0;
+      let scrollProgress = 0;
+      
+      window.addEventListener('scroll', () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        scrollProgress = docH > 0 ? Math.min(window.scrollY / docH, 1) : 0;
+      }, { passive: true });
+      
+      const SPACING = 14;
+      let dots = [];
+      
+      function buildDots() {
+        dots = [];
+        const cols = Math.ceil(w / SPACING) + 2;
+        const rows = Math.ceil(h / SPACING) + 2;
+        for (let r = 0; r < rows; r++)
+          for (let c = 0; c < cols; c++)
+            dots.push({ 
+              x: c * SPACING, 
+              y: r * SPACING,
+              sparklePhase: Math.random() * Math.PI * 2,
+              sparkleSpeed: 0.3 + Math.random() * 0.7,
+            });
+      }
+      
+      // === Mode A: Aurora sparkle (the perfected one) ===
+      function modeA(d, t, dark) {
+        // Slower time scale for gentle aurora movement
+        const st = t * 0.7;
+        const a1 = st * 0.7;
+        const l1x = w * 0.5 + Math.cos(a1) * w * 0.38;
+        const l1y = h * 0.5 + Math.sin(a1 * 0.7) * h * 0.35;
+        const a2 = -st * 0.5 + 2.5;
+        const l2x = w * 0.5 + Math.cos(a2) * w * 0.32;
+        const l2y = h * 0.5 + Math.sin(a2) * h * 0.32;
+        const a3 = st * 0.4 + 4.2;
+        const l3x = w * 0.5 + Math.sin(a3 * 1.3) * w * 0.3;
+        const l3y = h * 0.5 + Math.cos(a3 * 0.8) * h * 0.35;
+        
+        const d1 = Math.sqrt((d.x - l1x) ** 2 + (d.y - l1y) ** 2);
+        const d2 = Math.sqrt((d.x - l2x) ** 2 + (d.y - l2y) ** 2);
+        const d3 = Math.sqrt((d.x - l3x) ** 2 + (d.y - l3y) ** 2);
+        
+        const li1 = Math.max(0, 1 - d1 / (w * (dark ? 0.35 : 0.5)));
+        const li2 = Math.max(0, 1 - d2 / (w * (dark ? 0.28 : 0.42)));
+        const li3 = Math.max(0, 1 - d3 / (w * (dark ? 0.22 : 0.35)));
+        const lightTotal = li1 * 0.4 + li2 * 0.35 + li3 * 0.25;
+        
+        const sparkleRaw = Math.sin(st * d.sparkleSpeed * 8 + d.sparklePhase);
+        const sparkleBoost = sparkleRaw > 0.75 ? (sparkleRaw - 0.75) * 4 : 0;
+        const sparkleOp = sparkleBoost * lightTotal * (dark ? 1.5 : 2.2);
+        
+        const baseOp = dark ? 0.055 : 0.08;
+        const lightOp = lightTotal * (dark ? 0.2 : 0.35);
+        const opacity = baseOp + lightOp + sparkleOp;
+        const radius = 0.5 + lightTotal * 0.5 + sparkleBoost * lightTotal * 2.0;
+        
+        return { opacity, radius };
+      }
+      
+      // === Mode B: Left→Right vertical bands sweeping continuously ===
+      function modeB(d, t, dark) {
+        // Multiple vertical bands moving left to right at constant speed
+        const bandCount = 5;
+        const bandSpacing = w / bandCount;
+        const bandWidth = w * 0.13;
+        const speed = 140;  // fast steady flow left→right
+        
+        let lightTotal = 0;
+        for (let i = 0; i < bandCount; i++) {
+          // Each band wraps: moves left→right, reappears from left
+          const totalWidth = w + bandWidth * 2;
+          const bandX = ((t * speed + i * bandSpacing) % totalWidth) - bandWidth;
+          const distToBand = Math.abs(d.x - bandX);
+          const bandInfluence = Math.max(0, 1 - distToBand / bandWidth);
+          lightTotal += bandInfluence * bandInfluence * 0.45;
+        }
+        lightTotal = Math.min(lightTotal, 1);
+        
+        // sparkle speed same as Mode A (original * 8)
+        const sparkleRaw = Math.sin(t * d.sparkleSpeed * 8 + d.sparklePhase);
+        const sparkleBoost = sparkleRaw > 0.75 ? (sparkleRaw - 0.75) * 4 : 0;
+        const sparkleOp = sparkleBoost * lightTotal * (dark ? 1.5 : 2.2);
+        
+        const baseOp = dark ? 0.055 : 0.08;
+        const lightOp = lightTotal * (dark ? 0.2 : 0.35);
+        const opacity = baseOp + lightOp + sparkleOp;
+        const radius = 0.5 + lightTotal * 0.5 + sparkleBoost * lightTotal * 2.0;
+        
+        return { opacity, radius };
+      }
+      
+      // === Mode C: Ripple sparkle (expanding rings from random points) ===
+      // Persistent ripple sources
+      const rippleSources = [];
+      let lastRippleTime = 0;
+      
+      function modeC(d, t, dark) {
+        // Spawn new ripple every ~0.5 seconds
+        if (t - lastRippleTime > 0.5) {
+          rippleSources.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            birth: t,
+          });
+          lastRippleTime = t;
+          // Keep max 10 active ripples
+          if (rippleSources.length > 10) rippleSources.shift();
+        }
+        
+        let lightTotal = 0;
+        for (const src of rippleSources) {
+          const age = t - src.birth;
+          const ringRadius = age * 350; // much faster expansion
+          const ringFade = Math.max(0, 1 - age * 0.35);
+          const dist = Math.sqrt((d.x - src.x) ** 2 + (d.y - src.y) ** 2);
+          const ringDist = Math.abs(dist - ringRadius);
+          const ringWidth = 35 + age * 25;
+          const ringInfluence = Math.max(0, 1 - ringDist / ringWidth) * ringFade;
+          lightTotal += ringInfluence;
+        }
+        lightTotal = Math.min(lightTotal, 1);
+        
+        // Mode C only: faster sparkle (* 16 instead of * 8)
+        const sparkleRaw = Math.sin(t * d.sparkleSpeed * 16 + d.sparklePhase);
+        const sparkleBoost = sparkleRaw > 0.75 ? (sparkleRaw - 0.75) * 4 : 0;
+        const sparkleOp = sparkleBoost * lightTotal * (dark ? 1.5 : 2.2);
+        
+        const baseOp = dark ? 0.055 : 0.08;
+        const lightOp = lightTotal * (dark ? 0.2 : 0.35);
+        const opacity = baseOp + lightOp + sparkleOp;
+        const radius = 0.5 + lightTotal * 0.5 + sparkleBoost * lightTotal * 2.0;
+        
+        return { opacity, radius };
+      }
       
       function draw() {
-        ctx.clearRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
-        time += 0.006;
+        ctx.clearRect(0, 0, w, h);
+        time += 0.004;
+        if (!dots.length) buildDots();
         
         const dark = isDark();
+        const sp = scrollProgress;
         
-        for (let i = 0; i < dots.length; i++) {
-          const d = dots[i];
+        // Crossfade zones:
+        // 0.0 - 0.25: pure A
+        // 0.25 - 0.45: A→B fade
+        // 0.45 - 0.60: pure B
+        // 0.60 - 0.80: B→C fade
+        // 0.80 - 1.0: pure C
+        let weightA = 0, weightB = 0, weightC = 0;
+        
+        if (sp < 0.25) {
+          weightA = 1;
+        } else if (sp < 0.45) {
+          const t = (sp - 0.25) / 0.20;
+          weightA = 1 - t;
+          weightB = t;
+        } else if (sp < 0.60) {
+          weightB = 1;
+        } else if (sp < 0.80) {
+          const t = (sp - 0.60) / 0.20;
+          weightB = 1 - t;
+          weightC = t;
+        } else {
+          weightC = 1;
+        }
+        
+        // Draw aurora gradients only for Mode A (scaled by weightA)
+        if (weightA > 0.01) {
+          ctx.globalAlpha = weightA;
+          const a1 = time * 0.7;
+          const l1x = w * 0.5 + Math.cos(a1) * w * 0.38;
+          const l1y = h * 0.5 + Math.sin(a1 * 0.7) * h * 0.35;
+          const g1 = ctx.createRadialGradient(l1x, l1y, 0, l1x, l1y, w * 0.35);
+          if (dark) {
+            g1.addColorStop(0, 'rgba(180, 170, 220, 0.02)');
+            g1.addColorStop(0.5, 'rgba(150, 140, 200, 0.008)');
+            g1.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          } else {
+            g1.addColorStop(0, 'rgba(100, 90, 140, 0.04)');
+            g1.addColorStop(0.3, 'rgba(80, 70, 120, 0.015)');
+            g1.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          }
+          ctx.fillStyle = g1;
+          ctx.fillRect(0, 0, w, h);
           
-          // Multiple wave layers for organic feel
-          const wave1 = Math.sin(d.baseX * 0.01 + time * 1.2) * 6;
-          const wave2 = Math.cos(d.baseY * 0.008 + time * 0.8) * 5;
-          const wave3 = Math.sin((d.baseX + d.baseY) * 0.005 + time * 0.5) * 8;
+          const a2 = -time * 0.5 + 2.5;
+          const l2x = w * 0.5 + Math.cos(a2) * w * 0.32;
+          const l2y = h * 0.5 + Math.sin(a2) * h * 0.32;
+          const g2 = ctx.createRadialGradient(l2x, l2y, 0, l2x, l2y, w * 0.28);
+          if (dark) {
+            g2.addColorStop(0, 'rgba(200, 190, 230, 0.018)');
+            g2.addColorStop(0.5, 'rgba(160, 150, 200, 0.006)');
+            g2.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          } else {
+            g2.addColorStop(0, 'rgba(90, 80, 130, 0.03)');
+            g2.addColorStop(0.3, 'rgba(70, 60, 110, 0.01)');
+            g2.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          }
+          ctx.fillStyle = g2;
+          ctx.fillRect(0, 0, w, h);
+          ctx.globalAlpha = 1;
+        }
+        
+        // Draw dots — blend modes by weight
+        for (const d of dots) {
+          let opacity = 0, radius = 0.5;
           
-          // Breathing: radius pulses
-          const breathe = Math.sin(d.baseX * 0.012 + d.baseY * 0.01 + time * 1.5);
-          const radius = BASE_RADIUS + breathe * 0.6;
+          if (weightA > 0.01) {
+            const a = modeA(d, time, dark);
+            opacity += a.opacity * weightA;
+            radius += (a.radius - 0.5) * weightA;
+          }
+          if (weightB > 0.01) {
+            const b = modeB(d, time, dark);
+            opacity += b.opacity * weightB;
+            radius += (b.radius - 0.5) * weightB;
+          }
+          if (weightC > 0.01) {
+            const c = modeC(d, time, dark);
+            opacity += c.opacity * weightC;
+            radius += (c.radius - 0.5) * weightC;
+          }
           
-          // Opacity wave — some dots fade in/out like heartbeat
-          const opacityWave = Math.sin(d.baseX * 0.006 + d.baseY * 0.008 + time * 1.0);
-          const baseOpacity = dark ? 0.2 : 0.15;
-          const opacity = baseOpacity + opacityWave * (dark ? 0.12 : 0.08);
-          
-          d.x = d.baseX + wave1 + wave3 * 0.3;
-          d.y = d.baseY + wave2 + wave3 * 0.5;
-          
-          if (opacity > 0.02) {
+          if (opacity > 0.01) {
             ctx.beginPath();
-            ctx.arc(d.x, d.y, Math.max(0.5, radius), 0, Math.PI * 2);
-            if (dark) {
-              ctx.fillStyle = `rgba(240, 240, 240, ${Math.max(0, opacity)})`;
-            } else {
-              ctx.fillStyle = `rgba(45, 45, 45, ${Math.max(0, opacity)})`;
-            }
+            ctx.arc(d.x, d.y, Math.max(0.3, radius), 0, Math.PI * 2);
+            ctx.fillStyle = dark 
+              ? `rgba(240, 240, 240, ${Math.min(1, opacity)})` 
+              : `rgba(45, 45, 45, ${Math.min(1, opacity)})`;
             ctx.fill();
           }
         }
@@ -1687,10 +1887,7 @@ section {
         requestAnimationFrame(draw);
       }
       
-      window.addEventListener('resize', () => {
-        resize();
-      });
-      
+      window.addEventListener('resize', () => { resize(); dots = []; });
       resize();
       draw();
     })();
@@ -1751,105 +1948,114 @@ section {
     // ========================================
     (function() {
       const svg = document.getElementById('lineThread');
-      const path = document.getElementById('lineThreadPath');
-      if (!svg || !path) return;
-      
-      function buildPath() {
+      const pathEl = document.getElementById('lineThreadPath');
+      if (!svg || !pathEl) return;
+
+      let totalLen = 0;
+
+      function getY(el) {
+        return el.getBoundingClientRect().top + window.scrollY;
+      }
+
+      function rebuild() {
         const w = window.innerWidth;
         const docH = document.documentElement.scrollHeight;
-        const margin = w * 0.08;
-        const right = w - margin;
-        const left = margin;
-        const mid = w / 2;
-        
-        // The line flows down the page, weaving left to right
-        // with motifs at each section
-        const points = [
-          // Start: top of hero, gentle entry from left
-          `M ${left} 80`,
-          `C ${left + 40} 120, ${mid - 80} 180, ${mid} 220`,
-          
-          // Hero area: gentle wave through center
-          `C ${mid + 80} 260, ${right - 60} 300, ${right - 40} 380`,
-          
-          // Transition to About: sweep to right then curve back
-          `C ${right} 440, ${right - 20} 500, ${mid + 60} 560`,
-          
-          // About/Philosophy: two arcs representing dialogue
-          // like two people facing each other
-          `C ${mid - 20} 600, ${left + 60} 620, ${left + 40} 660`,
-          `C ${left + 20} 700, ${left + 80} 730, ${mid - 40} 750`,
-          // thought bubble loop
-          `C ${mid} 730, ${mid + 30} 720, ${mid + 20} 740`,
-          `C ${mid + 10} 760, ${mid - 20} 765, ${mid - 40} 750`,
-          // continue flowing
-          `C ${mid - 80} 800, ${left + 30} 850, ${left + 60} 920`,
-          
-          // Team: multiple small loops = connected beings
-          `C ${left + 100} 970, ${mid - 80} 990, ${mid - 40} 1020`,
-          `C ${mid} 1050, ${mid + 60} 1040, ${mid + 40} 1070`,
-          `C ${mid + 20} 1100, ${mid - 30} 1110, ${mid - 60} 1090`,
-          `C ${mid - 90} 1070, ${mid - 40} 1050, ${mid} 1080`,
-          // flow onward
-          `C ${mid + 80} 1130, ${right - 40} 1180, ${right - 60} 1250`,
-          
-          // Services: zigzag = building/constructing
-          `C ${right - 80} 1310, ${mid + 40} 1320, ${mid + 80} 1360`,
-          `L ${mid + 20} 1390`,
-          `L ${mid + 90} 1420`,
-          `L ${mid + 10} 1460`,
-          `C ${mid - 30} 1490, ${left + 80} 1520, ${left + 60} 1580`,
-          
-          // Blog: gentle wave = sharing knowledge
-          `C ${left + 40} 1640, ${mid - 40} 1660, ${mid} 1700`,
-          `C ${mid + 40} 1740, ${mid + 100} 1750, ${mid + 60} 1800`,
-          `C ${mid + 20} 1850, ${mid - 60} 1870, ${mid - 20} 1920`,
-          
-          // Contact: curve toward center, form an embrace shape
-          `C ${mid + 20} 1960, ${mid + 80} 1980, ${mid + 60} 2020`,
-          `C ${mid + 40} 2060, ${mid - 20} 2080, ${mid - 40} 2060`,
-          `C ${mid - 60} 2040, ${mid - 30} 2010, ${mid} 2020`,
-          // end with a gentle fade out to center bottom
-          `C ${mid + 40} 2040, ${mid + 20} 2100, ${mid} 2140`,
-        ];
-        
-        return points.join(' ');
-      }
-      
-      function updateSVG() {
-        const docH = document.documentElement.scrollHeight;
-        svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${docH}`);
-        svg.style.height = docH + 'px';
-        svg.style.position = 'absolute';
-        path.setAttribute('d', buildPath());
-        
-        // Set up dash animation
-        const totalLength = path.getTotalLength();
-        path.style.strokeDasharray = totalLength;
-        path.style.strokeDashoffset = totalLength;
-      }
-      
-      function onScroll() {
-        const totalLength = path.getTotalLength();
-        const scrollTop = window.scrollY;
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const scrollPercent = Math.min(scrollTop / docH, 1);
-        
-        // Draw the line proportional to scroll position
-        const drawLength = totalLength * scrollPercent;
-        path.style.strokeDashoffset = totalLength - drawLength;
-      }
-      
-      // Init
-      updateSVG();
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', () => {
-        updateSVG();
+        const L = w * 0.1;
+        const R = w * 0.9;
+        const M = w / 2;
+        const qL = w * 0.3;
+        const qR = w * 0.7;
+
+        // Get actual section positions
+        const hero = document.getElementById('hero');
+        const about = document.getElementById('about');
+        const team = document.getElementById('team');
+        const services = document.getElementById('services');
+        const blog = document.getElementById('blog');
+        const contact = document.getElementById('contact');
+
+        const hY = hero ? getY(hero) : 0;
+        const aY = about ? getY(about) : docH * 0.15;
+        const tY = team ? getY(team) : docH * 0.30;
+        const sY = services ? getY(services) : docH * 0.45;
+        const bY = blog ? getY(blog) : docH * 0.65;
+        const cY = contact ? getY(contact) : docH * 0.80;
+
+        // Build a single continuous path based on real section positions
+        const d = [
+          // -- Enter from top-left, float into hero --
+          `M ${L} ${hY + 60}`,
+          `C ${qL} ${hY + 140}, ${qR} ${hY + 200}, ${M} ${hY + 300}`,
+          `C ${qL} ${hY + 400}, ${R} ${hY + 500}, ${qR} ${aY - 40}`,
+
+          // -- Philosophy: two curves = dialogue --
+          `C ${M} ${aY + 60}, ${qL} ${aY + 120}, ${L + 20} ${aY + 200}`,
+          `C ${ + 30} ${aY + 350}`,
+          `C ${qR} ${aY + 400}, ${R - 20} ${aY + 450}, ${qR} ${tY - 30}`,
+
+          // -- Team: connected loops --
+          `C ${M} ${tY + 60}, ${qL} ${tY + 100}, ${qL - 30} ${tY + 150}`,
+          `C ${qL - 60} ${tY + 200}, ${qL + 20} ${tY + 220}, ${M} ${tY + 200}`,
+          `C ${M + 40} ${tY + 180}, ${qR + 20} ${tY + 200}, ${qR} ${tY + 240}`,
+          `C ${qR - 40} ${tY + 280}, ${M - 20} ${tY + 300}, ${M + 20} ${tY + 340}`,
+          `C ${qR} ${tY + 400}, ${R} ${tY + 440}, ${qR + 20} ${sY - 30}`,
+
+          // -- Services: constructing zigzag --
+          `C ${qR} ${sY + 50}, ${M + 40} ${sY + 80}, ${M + 60} ${sY + 130}`,
+          `L ${M - 20} ${sY + 180}`,
+          `L ${M + 70} ${sY + 230}`,
+          `L ${M - 30} ${sY + 280}`,
+          `L ${M + 50} ${sY + 330}`,
+          `C ${M} ${sY + 380}, ${qL} ${sY + 420}, ${L + 30} ${bY - 30}`,
+
+          // -- Blog: gentle flowing waves --
+          `C ${L + 60} ${bY + 50}, ${qL} ${bY + 100}, ${M} ${bY + 140}`,
+          `C ${qR} ${bY + 180}, ${R - 40} ${bY + 220}, ${qR} ${bY + 280}`,
+          `C ${M} ${bY + 340}, ${qL} ${bY + 360}, ${M - 20} ${bY + 400}`,
+          `C ${M + 40} ${bY + 440}, ${qR} ${bY + 460}, ${M + 30} ${cY - 30}`,
+
+          // -- Contact: embrace / come together --
+          `C ${M - 20} ${cY + 50}, ${qL} ${cY + 100}, ${qL + 30} ${cY + 160}`,
+          `C ${qL + 60} ${cY + 220}, ${M + 40} ${cY + 240}, ${M + 20} ${cY + 200}`,
+          `C ${M} ${cY + 160}, ${M - 30} ${cY + 180}, ${M} ${cY + 220}`,
+          // gentle end
+          `C ${M + 20} ${cY + 280}, ${M} ${cY + 340}, ${M} ${cY + 380}`,
+        ].join(' ');
+
+        // Apply to SVG
+        svg.setAttribute('width', w);
+        svg.setAttribute('height', docH);
+        svg.setAttribute('viewBox', `0 0 ${w} ${docH}`);
+        pathEl.setAttribute('d', d);
+
+        // Recalculate length
+        totalLen = pathEl.getTotalLength();
+        pathEl.style.strokeDasharray = totalLen;
+        pathEl.style.strokeDashoffset = totalLen;
+
+        // Re-apply scroll position
         onScroll();
+      }
+
+      function onScroll() {
+        if (!totalLen) return;
+        const scrollTop = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = Math.min(Math.max(scrollTop / maxScroll, 0), 1);
+        pathEl.style.strokeDashoffset = totalLen * (1 - pct);
+      }
+
+      // Wait for layout to settle
+      window.addEventListener('load', () => {
+        setTimeout(rebuild, 200);
       });
-      
-      // Trigger initial state
-      onScroll();
+      window.addEventListener('resize', rebuild);
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // Also try immediately in case load already fired
+      if (document.readyState === 'complete') {
+        setTimeout(rebuild, 200);
+      }
     })();
 
     // Smooth nav background on scroll
@@ -1861,7 +2067,25 @@ section {
         nav.style.boxShadow = 'none';
       }
     });
-  </script>
 
+    // Scroll-driven shimmer on philosophy cards
+    (function() {
+      const cards = document.querySelectorAll('.philosophy-card');
+      if (!cards.length) return;
+      
+      window.addEventListener('scroll', () => {
+        cards.forEach(card => {
+          const rect = card.getBoundingClientRect();
+          const viewH = window.innerHeight;
+          // Card visibility: 0 when entering bottom, 1 when at top
+          const progress = 1 - (rect.top / viewH);
+          // Map to shimmer position: -60% to 60%
+          const shimmerX = -60 + Math.max(0, Math.min(1, progress)) * 120;
+          const before = card.querySelector(':scope')?.style;
+          card.style.setProperty('--shimmer-x', shimmerX + '%');
+        });
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>
